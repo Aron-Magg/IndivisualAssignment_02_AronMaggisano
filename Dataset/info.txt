@@ -1,0 +1,137 @@
+1. Intended audience
+
+This data story is primarily aimed at:
+
+- University students and young adults interested in digital well-being and mental health, who may recognise themselves in the patterns shown.
+- Educators, psychologists and practitioners who work with teenagers and young adults and want an intuitive view of how screen habits, sleep and stress may be related.
+- Citizens who want to better understand possible links between social media use, sleep and psychological well-being, beyond headlines and personal anecdotes.
+
+
+2. Dataset information
+
+Dataset title:
+  Social Media Dataset
+  (file used in this project: mental_health_social_media_dataset.csv)
+
+Author:
+  Tauheed Khan (Kaggle user: tauheedkhan123)
+
+Source:
+  Kaggle platform – Datasets section.
+
+Link:
+  https://www.kaggle.com/datasets/tauheedkhan123/social-media-dataset
+
+Time span / timestamp:
+  The responses are dated in 2024 (column `date`, with values such as
+  `1/1/2024`, `1/6/2024`, etc.).
+
+Number of records used after cleaning:
+  ~5,000 people, about 15 variables.
+
+Main variables used in the visualisations:
+
+  - daily_screen_time_min
+  - social_media_time_min
+
+  - sleep_hours
+  - physical_activity_min
+
+  - anxiety_level
+  - stress_level
+  - mood_level
+
+  - mental_state (categorical: Healthy, At_Risk, Stressed)
+
+  - age
+  - gender
+  - platform
+
+
+3. Visualisation protocol (data preprocessing)
+
+3.1 Loading and cleaning
+
+- The CSV file `mental_health_social_media_dataset.csv` is loaded using
+  `pandas.read_csv`.
+- All rows containing at least one missing value are removed
+  (`dropna()`), in order to keep a clean dataset for the visualisations.
+- The `date` column is parsed to a proper `datetime` type; rows with
+  invalid dates are dropped.
+- Categorical string columns (`gender`, `platform`, `mental_state`)
+  are normalised by trimming leading/trailing spaces and standardising
+  values, to avoid duplicate categories that differ only by whitespace.
+- The `person_name` column (if present) is removed, because personal
+  names are not needed for the analysis and should not be carried forward.
+
+
+3.2 Derived variables
+
+To make the visual story easier to read, some additional categorical
+variables are derived:
+
+- age_group:
+    Age is grouped into ordered bands:
+      ≤17, 18–24, 25–34, 35–44, 45–54, 55+.
+
+- social_time_group:
+    Daily time spent on social media (in minutes, column
+    `social_media_time_min`) is grouped into:
+      <1h   (0–59 minutes)
+      1–2h  (60–119 minutes)
+      2–3h  (120–179 minutes)
+      3–4h  (180–239 minutes)
+      4h+   (240 minutes or more)
+
+
+3.3 Data preparation for the visualisations
+
+The cleaned and enriched dataset is then aggregated to feed three
+D3 visualisations:
+
+1) Chart 1 – Overall mental state distribution (pie chart)
+
+   - Group the data by `mental_state`.
+   - Count how many people fall into each category
+     (Healthy, At_Risk, Stressed).
+   - These counts are later converted into percentages in the D3 code
+     to draw the slices of the pie chart.
+
+2) Chart 2 – Percentage of "Stressed" by age group (bar chart)
+
+   - Use `age_group` to group respondents into age bands.
+   - For each age band, compute the share of people with
+     `mental_state == "Stressed"`.
+   - Express this share as a percentage (`stress_percentage`) to build
+     the bar heights.
+
+3) Chart 3 – Percentage of "Stressed" by social media time (bar chart)
+
+   - Use `social_time_group` to group respondents by daily time spent
+     on social media.
+   - For each band, compute the share of people with
+     `mental_state == "Stressed"`.
+   - Again, express this as a percentage to define the bar heights.
+
+
+3.4 Rendering
+
+- A Flask server is started with `python main.py` (or
+  `uv run python main.py` when using the `uv` package manager).
+- The root URL `/` serves the main HTML page, which contains:
+    - the three D3 charts,
+    - the title and introduction,
+    - an explanation of how to interpret the data,
+    - a concluding section with possible future extensions.
+- Aggregated data for the charts is exposed as JSON through the
+  following endpoints:
+    - `/api/mental-state-counts`
+    - `/api/stress-by-age-group`
+    - `/api/stress-by-social-time`
+- The front-end JavaScript (`static/js/main.js`) uses D3.js to:
+    - fetch the JSON data from these endpoints;
+    - generate the pie chart for overall mental states;
+    - generate the bar chart for stress by age group;
+    - generate the bar chart for stress by social media time;
+    - attach interactive tooltips to support exploratory reading
+      of the data story.

@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <title>
+            Screens, Sleep and Stress: A Data Story on Social Media and Mental
+            Health
+        </title>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <style>
+            body {
+                font-family:
+                    system-ui,
+                    -apple-system,
+                    BlinkMacSystemFont,
+                    "Segoe UI",
+                    sans-serif;
+                margin: 0;
+                padding: 0;
+                background: #f7f7f9;
+                color: #222;
+            }
+
+            main {
+                max-width: 900px;
+                margin: 0 auto;
+                padding: 2rem 1.5rem 3rem;
+                background: #fff;
+            }
+
+            h1 {
+                font-size: 1.9rem;
+                margin-bottom: 0.25rem;
+            }
+
+            h2 {
+                margin-top: 2rem;
+                margin-bottom: 0.5rem;
+            }
+
+            h3 {
+                margin-top: 1.25rem;
+                margin-bottom: 0.4rem;
+            }
+
+            p {
+                line-height: 1.6;
+            }
+
+            ul,
+            ol {
+                line-height: 1.6;
+            }
+
+            .chart-container {
+                margin-top: 1rem;
+                border: 1px solid #ddd;
+                border-radius: 8px;
+                padding: 0.5rem;
+                background: #fafafa;
+            }
+
+            svg {
+                width: 100%;
+                display: block;
+            }
+
+            .caption {
+                font-size: 0.85rem;
+                color: #555;
+                margin-top: 0.25rem;
+            }
+
+            code {
+                font-family:
+                    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+                    "Liberation Mono", "Courier New", monospace;
+                font-size: 0.9em;
+                background: #f0f0f0;
+                padding: 0.1rem 0.25rem;
+                border-radius: 3px;
+            }
+
+            pre {
+                background: #0b1020;
+                color: #f8f8f2;
+                padding: 0.75rem 1rem;
+                border-radius: 6px;
+                overflow-x: auto;
+                font-size: 0.9rem;
+            }
+
+            pre code {
+                background: transparent;
+                padding: 0;
+            }
+
+            .note {
+                font-size: 0.85rem;
+                color: #666;
+            }
+
+            .meta-info {
+                margin-bottom: 1.5rem;
+            }
+
+            .meta-info p {
+                margin: 0;
+                line-height: 1.3;
+            }
+        </style>
+    </head>
+    <body>
+        <main>
+            <h1>
+                Screens, Sleep and Stress: A Data Story on Social Media and
+                Mental Health
+            </h1>
+
+            <div class="meta-info">
+                <p><strong>Author:</strong> Aron Maggisano</p>
+                <p><strong>Course:</strong> C-D3202E - Data Visualization</p>
+                <p><strong>Years:</strong> 2025/26</p>
+                <p><strong>Date:</strong> 2025-12-01</p>
+            </div>
+
+            <p>
+                This data story started with a simple, very human question:
+                <strong
+                    >“If so many of us say we feel stressed, why do we still
+                    spend so much time on social media?”</strong
+                >
+            </p>
+            <p>
+                In conversations with classmates, friends and people I know, I
+                often hear the same pattern: “I’m exhausted”, “I’m stressed all
+                the time”, “I can’t sleep well” – and, in the same breath, “I
+                scroll Instagram or TikTok every night before bed”. These
+                anecdotes are familiar, but they are also fuzzy: they give us
+                impressions, not evidence.
+            </p>
+            <p>
+                This project tries to turn those hallway conversations into a
+                structured, visual story. Using a synthetic dataset of around
+                5,000 people collected in 2024, the aim is to explore how
+                <strong>screen time</strong>,
+                <strong>social media use</strong> and <strong>age</strong> are
+                related to perceived <strong>stress</strong> and mental state.
+                The three visualisations below are organised like a mini
+                narrative: we start with the big picture, then zoom in on age,
+                and finally look directly at social media time.
+            </p>
+
+            <!-- 0. HOW TO RUN WITH UV ---------------------------------------------------- -->
+            <h2>How to run this project with <code>uv</code></h2>
+            <p>
+                The visualisations on this page are generated by a small
+                <code>Flask</code> web application. The project is shipped
+                <strong>without a pre-created virtual environment</strong> but
+                with a <code>pyproject.toml</code> and
+                <code>uv.lock</code> file. The idea is that <code>uv</code> will
+                create and manage the environment for you, in a reproducible
+                way, on any operating system.
+                <strong
+                    >It is strongly recommended to run the application locally
+                    and view it in your browser, so that you can interact with
+                    the D3 charts (hover tooltips, colours, details on
+                    demand).</strong
+                >
+            </p>
+
+            <h3>Prerequisites</h3>
+            <ul>
+                <li>Python installed on your system (3.10+ recommended).</li>
+                <li>
+                    An internet connection for the first
+                    <code>uv sync</code> (to download the dependencies).
+                </li>
+                <li>
+                    Git (optional, if you clone the project from a repository).
+                </li>
+            </ul>
+
+            <h3>macOS / Linux</h3>
+            <ol>
+                <li>
+                    <strong>Install <code>uv</code></strong
+                    ><br />
+                    Open a terminal and run:
+                    <pre><code>curl -LsSf https://astral.sh/uv/install.sh | sh</code></pre>
+                </li>
+                <li>
+                    <strong>Get the project and go to the folder</strong><br />
+                    Clone or download the repository, then:
+                    <pre><code>cd /path/to/IndivisualAssignment_02_AronMaggisano</code></pre>
+                </li>
+                <li>
+                    <strong
+                        >Create the environment and install dependencies</strong
+                    ><br />
+                    <code>uv</code> reads <code>pyproject.toml</code> and
+                    <code>uv.lock</code> and creates a virtual environment:
+                    <pre><code>uv sync</code></pre>
+                </li>
+                <li>
+                    <strong>Run the application</strong><br />
+                    Once the sync is complete, start the Flask server with:
+                    <pre><code>uv run python main.py</code></pre>
+                    This uses the environment managed by <code>uv</code>
+                    without you having to activate it manually.
+                </li>
+                <li>
+                    Open your browser at
+                    <code>http://127.0.0.1:5000</code> to see the data story and
+                    interact with the charts.
+                </li>
+            </ol>
+
+            <h3>Windows (PowerShell)</h3>
+            <ol>
+                <li>
+                    <strong>Install <code>uv</code></strong
+                    ><br />
+                    Open <em>PowerShell</em> and run:
+                    <pre><code>irm https://astral.sh/uv/install.ps1 | iex</code></pre>
+                </li>
+                <li>
+                    <strong>Get the project and go to the folder</strong><br />
+                    Clone or download the repository, then:
+                    <pre><code>cd C:\path\to\IndivisualAssignment_02_AronMaggisano</code></pre>
+                </li>
+                <li>
+                    <strong
+                        >Create the environment and install dependencies</strong
+                    ><br />
+                    As on Linux/macOS, <code>uv</code> will create and manage a
+                    virtual environment based on <code>pyproject.toml</code>:
+                    <pre><code>uv sync</code></pre>
+                </li>
+                <li>
+                    <strong>Run the application</strong><br />
+                    Start the Flask server with:
+                    <pre><code>uv run python main.py</code></pre>
+                </li>
+                <li>
+                    Open your browser at
+                    <code>http://127.0.0.1:5000</code> to see the data story and
+                    use the interactive visualisations.
+                </li>
+            </ol>
+
+            <p class="note">
+                After the first <code>uv sync</code>, you usually only need
+                <code>uv run python main.py</code> to start the server again.
+                The environment and installed packages are reused automatically.
+                For grading or reading purposes, a static PDF export of this
+                page is possible, but
+                <strong
+                    >only the live web version shows the full interactive
+                    behaviour of the charts</strong
+                >.
+            </p>
+
+            <!-- PROJECT STRUCTURE ------------------------------------------------------- -->
+            <h2>Project structure</h2>
+            <p>
+                The project is organised in a simple way so that data
+                processing, the web application and static assets are clearly
+                separated:
+            </p>
+            <pre><code>.
+├── DataAnalysis
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-311.pyc
+│   │   ├── cleaning.cpython-311.pyc
+│   │   └── dataprocessing.cpython-311.pyc
+│   ├── cleaning.py
+│   └── dataprocessing.py
+├── Dataset
+│   ├── info.txt
+│   └── mental_health_social_media_dataset.csv
+├── README.md
+├── main.py
+├── pyproject.toml
+├── static
+│   └── js
+│       └── main.js
+├── templates
+│   └── index.html
+├── uv.lock
+└── report.pdf   &lpar;exported PDF version of this data story&rpar;
+</code></pre>
+            <p class="note">
+                The file <code>report.pdf</code> is intended to be a printed /
+                exported version of this HTML page, so that the same story can
+                be shared offline or submitted as a PDF document.
+            </p>
+
+            <!-- 1. AUDIENCE ------------------------------------------------------------- -->
+            <h2>1. Intended audience</h2>
+            <p>This data story is designed for:</p>
+            <ul>
+                <li>
+                    <strong>University students and young adults</strong>
+                    interested in digital well-being and mental health, who may
+                    recognise themselves in the patterns shown here.
+                </li>
+                <li>
+                    <strong>Educators, psychologists and practitioners</strong>
+                    who work with teenagers and young adults and want an
+                    intuitive view of how screen habits and stress may be
+                    related.
+                </li>
+                <li>
+                    <strong>Curious citizens</strong> who want to better
+                    understand possible links between social media usage, sleep
+                    and mental well-being, beyond headlines and personal
+                    anecdotes.
+                </li>
+            </ul>
+
+            <!-- 2. DATASET --------------------------------------------------------------- -->
+            <h2>2. Dataset</h2>
+            <p>
+                The data used in this story comes from the Kaggle dataset
+                <strong>“Social Media Dataset”</strong>, published by
+                <strong>Tauheed Khan</strong> (Kaggle user:
+                <code>tauheedkhan123</code>).
+            </p>
+
+            <ul>
+                <li>
+                    <strong>Dataset title:</strong>
+                    <em>Social Media Dataset</em> (file used:
+                    <code>Mental Health Social Media Dataset.csv</code>)
+                </li>
+                <li><strong>Platform:</strong> Kaggle – Datasets section</li>
+                <li>
+                    <strong>Link:</strong>
+                    <a
+                        href="https://www.kaggle.com/datasets/tauheedkhan123/social-media-dataset"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >https://www.kaggle.com/datasets/tauheedkhan123/social-media-dataset</a
+                    >
+                </li>
+                <li>
+                    <strong>Time span:</strong> responses are dated in
+                    <strong>2024</strong> (column <code>date</code>, with values
+                    such as <code>1/1/2024</code>, <code>1/6/2024</code>, etc.).
+                </li>
+                <li>
+                    <strong>Records after cleaning:</strong> around
+                    <strong>5,000 people</strong>, with about
+                    <strong>15 variables</strong>.
+                </li>
+            </ul>
+
+            <p>The main variables used in the visualisations are:</p>
+            <ul>
+                <li>
+                    <code>daily_screen_time_min</code>,
+                    <code>social_media_time_min</code>
+                </li>
+                <li>
+                    <code>sleep_hours</code>, <code>physical_activity_min</code>
+                </li>
+                <li>
+                    <code>anxiety_level</code>, <code>stress_level</code>,
+                    <code>mood_level</code>
+                </li>
+                <li>
+                    <code>mental_state</code> (categorical:
+                    <code>Healthy</code>, <code>At_Risk</code>,
+                    <code>Stressed</code>)
+                </li>
+                <li>
+                    <code>age</code>, <code>gender</code>, <code>platform</code>
+                </li>
+            </ul>
+
+            <!-- 3. PREPROCESSING / VIS PROTOCOL ----------------------------------------- -->
+            <h2>3. Data preprocessing and visualisation pipeline</h2>
+
+            <h3>3.1 Loading and cleaning</h3>
+            <ol>
+                <li>
+                    <strong>Read CSV file</strong><br />
+                    The file
+                    <code>mental_health_social_media_dataset.csv</code> is
+                    loaded using <code>pandas.read_csv</code>.
+                </li>
+                <li>
+                    <strong>Remove rows with missing values</strong><br />
+                    All rows containing at least one missing value are dropped
+                    using
+                    <code>dropna()</code>, to keep a clean dataset for the
+                    visualisations.
+                </li>
+                <li>
+                    <strong>Parse the <code>date</code> column</strong><br />
+                    The <code>date</code> column is converted to a proper
+                    <code>datetime</code> type. Rows with invalid dates are
+                    removed.
+                </li>
+                <li>
+                    <strong>Normalise categorical strings</strong><br />
+                    In the columns <code>gender</code>,
+                    <code>platform</code> and <code>mental_state</code>,
+                    leading/trailing spaces are removed and values are
+                    normalised to avoid issues like duplicate categories with
+                    different whitespace.
+                </li>
+                <li>
+                    <strong>Remove non-essential personal information</strong
+                    ><br />
+                    The column <code>person_name</code> is dropped, because
+                    names are not needed for the analysis and should not be
+                    carried forward.
+                </li>
+            </ol>
+
+            <h3>3.2 Derived variables for the visualisations</h3>
+            <p>
+                For the charts in this story we derive a few additional
+                categorical variables:
+            </p>
+            <ul>
+                <li>
+                    <strong>Age groups (<code>age_group</code>)</strong><br />
+                    Age is binned into ordered groups:
+                    <code>≤17</code>, <code>18–24</code>, <code>25–34</code>,
+                    <code>35–44</code>, <code>45–54</code>, <code>55+</code>.
+                </li>
+                <li>
+                    <strong
+                        >Social media time groups
+                        (<code>social_time_group</code>)</strong
+                    ><br />
+                    Daily social media use in minutes
+                    (<code>social_media_time_min</code>) is grouped into:
+                    <code>&lt;1h</code> (0–59 min), <code>1–2h</code> (60–119
+                    min), <code>2–3h</code> (120–179 min),
+                    <code>3–4h</code> (180–239 min), <code>4h+</code> (240+
+                    min).
+                </li>
+            </ul>
+
+            <h3>3.3 Aggregations for the three charts</h3>
+            <ul>
+                <li>
+                    <strong>Chart 1 – Mental state distribution</strong><br />
+                    Group by <code>mental_state</code> and count how many people
+                    fall into each category (<code>Healthy</code>,
+                    <code>At_Risk</code>, <code>Stressed</code>).
+                </li>
+                <li>
+                    <strong>Chart 2 – Stress by age group</strong><br />
+                    Group by <code>age_group</code>, compute the share of people
+                    with <code>mental_state == "Stressed"</code> in each age
+                    band, and express it as a percentage.
+                </li>
+                <li>
+                    <strong>Chart 3 – Stress by social media time</strong><br />
+                    Group by <code>social_time_group</code>, again compute the
+                    percentage of people with
+                    <code>mental_state == "Stressed"</code> in each usage band.
+                </li>
+            </ul>
+
+            <h3>3.4 Rendering with Flask and D3</h3>
+            <p>
+                A <code>Flask</code> server (started via
+                <code>python main.py</code> or
+                <code>uv run python main.py</code>) exposes JSON endpoints such
+                as <code>/api/mental-state-counts</code>,
+                <code>/api/stress-by-age-group</code> and
+                <code>/api/stress-by-social-time</code>. The HTML page you are
+                reading embeds <code>D3.js</code> code that requests those
+                endpoints and renders the charts dynamically in the browser.
+            </p>
+
+            <!-- 4. VISUALISATION 1 ------------------------------------------------------ -->
+            <h2>4. Visualisation 1 – Overall mental state distribution</h2>
+            <p>
+                The first chart is a pie chart showing how people are
+                distributed across the three global mental states:
+                <code>Healthy</code>, <code>At Risk</code> and
+                <code>Stressed</code>. Each slice represents the percentage of
+                people in that state out of the total sample.
+            </p>
+            <p>
+                Colours are fixed and ordered by “risk”:
+                <strong>green</strong> for <code>Healthy</code>,
+                <strong>yellow</strong> for <code>At Risk</code>, and
+                <strong>red</strong> for <code>Stressed</code>. This colour
+                ordering is intentional: just like a traffic light, it helps the
+                reader instantly see where the “danger” is. In this dataset, the
+                <strong>Stressed</strong> class (red) is the predominant one,
+                followed by <strong>Healthy</strong> and then
+                <strong>At Risk</strong>.
+            </p>
+            <p>
+                From a storytelling perspective, this pie chart works as the
+                <strong>opening shot</strong>: before splitting the crowd into
+                ages or screen time groups, we first want to know the overall
+                landscape. How many people are doing well? How many are at risk?
+                How many are already stressed? Only after seeing that stress is
+                already very common does it make sense to ask: <em>who</em> is
+                stressed, and <em>under what conditions</em>?
+            </p>
+
+            <div id="chart1" class="chart-container"></div>
+            <p class="caption">
+                Hover over each slice to see the exact number of people and
+                their share of the total sample.
+            </p>
+
+            <!-- 5. VISUALISATION 2 ------------------------------------------------------ -->
+            <h2>5. Visualisation 2 – Stress by age group</h2>
+            <p>
+                The second chart shows, for each age group, the percentage of
+                people whose mental state is <code>Stressed</code>. The
+                horizontal axis reports age bands (≤17, 18–24, 25–34, 35–44,
+                45–54, 55+), while the vertical axis indicates the share of
+                stressed individuals in each band.
+            </p>
+            <p>
+                We use a colour gradient from green (low stress) to yellow
+                (medium) to red (high stress) to represent how the percentage
+                changes. This makes it easy to see at a glance where stress is
+                more prevalent and where it tends to decrease: the “hotter” the
+                colour and the taller the bar, the more concentrated stress is
+                in that age group.
+            </p>
+            <p>
+                In this dataset we can observe that, overall,
+                <strong
+                    >older age groups tend to report lower stress levels</strong
+                >
+                compared to younger ones. The most saturated (reddish) bars are
+                usually among the younger and mid-young age ranges, while the
+                bars for older adults tend to be shorter and shift towards
+                greener tones.
+            </p>
+            <p>
+                In terms of story structure, this is the moment where we move
+                from “everyone together” to
+                <strong>“who is most affected?”</strong>. Age is a natural first
+                dimension to explore: it connects back to real people we know
+                (classmates, younger siblings, parents), and helps us answer
+                intuitively questions like “Is this mainly a problem for
+                teenagers?” or “Does it get better with time?”.
+            </p>
+
+            <div id="chart2" class="chart-container"></div>
+            <p class="caption">
+                Each bar represents one age group; hovering over it shows the
+                exact percentage of stressed people in that group.
+            </p>
+
+            <!-- 6. VISUALISATION 3 ------------------------------------------------------ -->
+            <h2>6. Visualisation 3 – Stress and time spent on social media</h2>
+            <p>
+                The third chart explores how stress relates to the time spent on
+                social media. We group people into daily usage bands (for
+                example
+                <code>&lt;1h</code>, <code>1–2h</code>, <code>2–3h</code>,
+                <code>3–4h</code>, <code>4h+</code>) and compute, for each band,
+                the percentage of individuals classified as
+                <code>Stressed</code>.
+            </p>
+            <p>
+                Again, the bar height reflects the percentage of stressed
+                people, and the colour transitions from green to red as stress
+                increases. This visual metaphor reinforces the idea that
+                “hotter” colours correspond to more critical levels of stress,
+                while cooler, greener bars correspond to relatively calmer
+                groups.
+            </p>
+            <p>
+                Looking at the bars, we can see a clear pattern:
+                <strong
+                    >as daily time on social media increases, the share of
+                    stressed people tends to rise</strong
+                >. The highest usage bands (for instance <code>4h+</code>) often
+                show taller, more reddish bars, indicating a higher
+                concentration of stressed individuals among heavy social media
+                users.
+            </p>
+            <p>
+                Story-wise, this is the <strong>“answer” scene</strong>: after
+                seeing that stress is common (Chart 1) and that it is higher
+                among younger people (Chart 2), we finally return to the
+                original question: “What about social media time?”. By putting
+                usage on the x-axis and stress on the y-axis, we turn an
+                intuition shared in many conversations into a visual pattern
+                that is hard to ignore.
+            </p>
+
+            <div id="chart3" class="chart-container"></div>
+            <p class="caption">
+                Each bar represents a daily social media usage band; hovering
+                displays the percentage of stressed people within that band.
+            </p>
+
+            <!-- 7. INTERPRETING THE DATA ------------------------------------------------ -->
+            <h2>7. Interpreting the data and insights</h2>
+            <p>
+                Taken together, the three visualisations tell a coherent story
+                about stress, age and social media use:
+            </p>
+            <ul>
+                <li>
+                    The <strong>overall mental state distribution</strong> shows
+                    that a large portion of respondents fall into the
+                    <strong>Stressed</strong>
+                    category. This is immediately visible thanks to the red
+                    slice in the pie chart, which is the largest.
+                </li>
+                <li>
+                    By <strong>breaking stress down by age</strong>, we see that
+                    <strong
+                        >stress is not evenly distributed across life
+                        stages</strong
+                    >. Younger and mid-young groups tend to show higher
+                    percentages of stressed individuals, whereas older groups
+                    tend to report lower stress. The colour gradient (green →
+                    yellow → red) helps us visually follow this
+                    improvement/worsening trend across age bands.
+                </li>
+                <li>
+                    When we look at <strong>social media time</strong>, we
+                    observe that
+                    <strong
+                        >higher usage is generally associated with higher
+                        stress</strong
+                    >. Heavy social media users (for example those in the
+                    <code>4h+</code> band) are more likely to be in the
+                    <code>Stressed</code> category than those who spend less
+                    than one hour per day.
+                </li>
+            </ul>
+            <p>
+                These patterns do not prove causation — we cannot say, just from
+                this dataset, that social media use directly causes stress — but
+                they do highlight meaningful associations that are consistent
+                with what many mental health practitioners report anecdotally:
+                long screen time and intense social media use often coexist with
+                higher stress, especially in younger populations.
+            </p>
+
+            <!-- 8. CONCLUSION ----------------------------------------------------------- -->
+            <h2>8. Conclusion and future storytelling steps</h2>
+            <p>
+                This data story provides a visual tour of how stress, age and
+                social media use interact in a synthetic sample of 5,000
+                individuals. The charts suggest that:
+            </p>
+            <ul>
+                <li>
+                    A substantial share of people in the dataset are classified
+                    as <strong>stressed</strong>.
+                </li>
+                <li>
+                    <strong>Stress tends to decrease with age</strong>, with
+                    younger age groups showing higher percentages of stressed
+                    individuals.
+                </li>
+                <li>
+                    <strong
+                        >More time on social media is associated with higher
+                        levels of stress</strong
+                    >, especially in the heaviest usage bands.
+                </li>
+            </ul>
+            <p>
+                For students, educators and practitioners, these findings can be
+                a starting point for deeper conversations about digital habits,
+                sleep and mental health. From a methodological perspective, the
+                project also illustrates how open data, a small amount of
+                preprocessing in Python and interactive visualisations in D3 can
+                be combined into a compact, reproducible data story that can
+                easily be exported as a PDF.
+            </p>
+            <p>
+                If this project were to continue, the
+                <strong>storytelling itself</strong> could evolve in several new
+                chapters, each supported by additional visualisations:
+            </p>
+            <ul>
+                <li>
+                    <strong>Chapter 4 – Sleep and stress</strong><br />
+                    A scatter plot of <code>sleep_hours</code> versus
+                    <code>stress_level</code>, coloured by
+                    <code>mental_state</code>, could show whether people who
+                    sleep less tend to cluster in the stressed area. This would
+                    connect late-night scrolling to another crucial variable:
+                    sleep quality.
+                </li>
+                <li>
+                    <strong>Chapter 5 – Screen time, mood and anxiety</strong
+                    ><br />
+                    A small-multiples view (one panel for
+                    <code>mood_level</code>, one for <code>anxiety_level</code>,
+                    one for <code>stress_level</code>) across screen-time bands
+                    could reveal whether “more screen” is mainly associated with
+                    bad mood, higher anxiety, or stress in particular.
+                </li>
+                <li>
+                    <strong
+                        >Chapter 6 – Platforms and digital environments</strong
+                    ><br />
+                    A bar chart or heatmap by <code>platform</code> (e.g.
+                    Instagram, TikTok, YouTube, etc.) and
+                    <code>mental_state</code> could explore whether some digital
+                    environments are more often associated with stress than
+                    others, at least in this sample.
+                </li>
+                <li>
+                    <strong
+                        >Interactive epilogue – “What if I changed my
+                        habits?”</strong
+                    ><br />
+                    An interactive interface could let a user move sliders for
+                    daily screen time, social media time and sleep hours, and
+                    highlight in the charts how people with similar profiles are
+                    distributed across mental states. This would turn the story
+                    from “this is what the data says about others” into “what
+                    could this mean for me?”.
+                </li>
+            </ul>
+            <p>
+                In other words, this data story is both a snapshot and a
+                beginning: a first attempt to turn everyday conversations about
+                “being stressed and always scrolling” into something we can see,
+                measure and discuss together — and a foundation on which richer,
+                more interactive narratives about digital well-being can be
+                built.
+            </p>
+        </main>
+
+        <script src="https://d3js.org/d3.v7.min.js"></script>
+        <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    </body>
+</html>
